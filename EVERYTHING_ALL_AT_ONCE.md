@@ -1,5 +1,29 @@
 # 🌸 Recursion Practice
 
+## 📂 Cycle Detection in Graph
+
+<details>
+<summary>📄 directed graph cycle.cpp</summary>
+
+
+<h3 align="center"> ⚡ directed graph cycle.cpp </h3>
+
+```cpp
+
+```
+</details>
+
+<details>
+<summary>📄 undirected graph cycle.cpp</summary>
+
+
+<h3 align="center"> ⚡ undirected graph cycle.cpp </h3>
+
+```cpp
+
+```
+</details>
+
 ## 📂 DFS and BFS on Graphs
 
 <details>

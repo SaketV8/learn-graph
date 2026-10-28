@@ -82,10 +82,24 @@ This regenerates `EVERYTHING_ALL_AT_ONCE.md` with the code from every folder.
 To run it automatically before every commit, install the [lefthook](https://github.com/evilmartians/lefthook) git hook once (needs Node.js):
 
 ```bash
-npm i -g lefthook
-lefthook install
+# Lefthook is already in package.json as a dev dependency
+# pnpm add -D lefthook
+
+# Install dependencies, including dev dependencies
+pnpm install
+
+# Approve dependency build scripts if prompted
+pnpm approve-builds
+
+# Install Git hooks
+pnpm exec lefthook install
+
+# Verify the installed version
+pnpm exec lefthook version
 ```
 
 The hook (`lefthook.yml`) runs `python3 build.py` and adds the regenerated `EVERYTHING_ALL_AT_ONCE.md` to the commit.
+
+No global Lefthook installation is required.
 
 </details>

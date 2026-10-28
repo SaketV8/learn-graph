@@ -8,6 +8,9 @@
 *.exe
 *.o
 
+# dependencies (must come after `!*/`, or that rule re-includes it)
+node_modules/
+
 # build / run files
 compile.log
 input.txt
