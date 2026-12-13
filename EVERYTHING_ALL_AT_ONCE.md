@@ -9,18 +9,209 @@
 <h3 align="center"> ⚡ directed graph cycle.cpp </h3>
 
 ```cpp
+// https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1
 
+class Solution {
+  public:
+    using ll = long long;
+    using vi = vector<int>;
+    using vl = vector<ll>;
+    using vvi = vector<vi>;
+    using vvl = vector<vl>;
+    using pii = pair<int, int>;
+    using pll = pair<ll, ll>;
+
+    const int mod = 1e9 + 7;
+    const int INF = 1e9;
+    
+    bool cycleDfs(vvi &adj, int u, vi &visited, vi &isRecursionPath) {
+        
+        visited[u] = true;
+        isRecursionPath[u] = true;
+        
+        for(int &v: adj[u]) {
+            if(!visited[v]) {
+                if(cycleDfs(adj, v, visited, isRecursionPath)) return true;
+            } else if(isRecursionPath[v]) {
+                return true;
+            }
+        }
+        
+        // back track
+        isRecursionPath[u] = false;
+        
+        return false;
+    }
+    
+    bool isCyclic(vector<vector<int>> &adj) {
+      // code here
+      int n = adj.size();
+      
+      vi visited(n, false);
+      
+      vi isRecursionPath(n, false);
+      
+      for(int i = 0; i < n; i++) {
+          if(!visited[i]) {
+              if(cycleDfs(adj, i, visited, isRecursionPath)) return true;
+          }
+      }
+      
+      return false;
+    }
+};
 ```
 </details>
 
 <details>
-<summary>📄 undirected graph cycle.cpp</summary>
+<summary>📄 undirected graph cycle bfs.cpp</summary>
 
 
-<h3 align="center"> ⚡ undirected graph cycle.cpp </h3>
+<h3 align="center"> ⚡ undirected graph cycle bfs.cpp </h3>
 
 ```cpp
+// https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1
 
+
+class Solution {
+  public:
+    using vi = vector<int>;
+    using vvi = vector<vi>;
+    
+
+    bool solve(vvi &adj, int u, vi &visited, vi &parent) {
+        // using dfs traversal
+        queue<int> que;
+        
+        que.push(u);
+        visited[u] = true;
+        // set the parent of start node as -1
+        parent[u] = -1;
+        
+        
+        while(!que.empty()) {
+            int u = que.front();
+            que.pop();
+            
+            for(int &v: adj[u]) {
+                // check for cycle
+            
+                // bfs traversal
+                if(!visited[v]) {
+                    que.push(v);
+                    visited[v] = true;
+                    parent[v] = u;
+                } else if(parent[u] != v) return true;
+            }
+            
+        }
+        
+        return false;
+    }
+    
+    bool isCycle(vector<vector<int>>& adj) {
+        // Code here
+        // we have to track the parent along with
+        // thr visited node to check for cycle
+        
+        // case for cycle -
+        // node visted and that node is not parent of current node
+        int n = adj.size();
+        
+        vi visited(n, false);
+        
+        vi parent(n, -1);
+        
+        //bool res = solve(adj, 0, visited, parent);
+        
+        // return res;
+        
+        for (int i = 0; i < n; i++) {
+            if (!visited[i]) {
+                if (solve(adj, i, visited, parent))
+                    return true;
+            }
+        }
+        return false;
+        
+    }
+};
+```
+</details>
+
+<details>
+<summary>📄 undirected graph cycle dfs.cpp</summary>
+
+
+<h3 align="center"> ⚡ undirected graph cycle dfs.cpp </h3>
+
+```cpp
+// https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1
+
+
+class Solution {
+  public:
+    using ll = long long;
+    using vi = vector<int>;
+    using vl = vector<ll>;
+    using vvi = vector<vi>;
+    using vvl = vector<vl>;
+    using pii = pair<int, int>;
+    using pll = pair<ll, ll>;
+
+    const int mod = 1e9 + 7;
+    const int INF = 1e9;
+    
+    // faith bfs(...) ==> for given v it visit the node from u and mark it visted
+    // and check for cycle in the exploration
+    //
+    //
+    // expectation ==> now bfs(u) 
+    // mark visted[u] = true, iterate all neighbour of u
+    // if unvisted explore it
+    // if visited then check if it is parent
+    // and detect cycle
+    bool bfs(vvi &adj, int u, vi &visited, vi &parent) {
+
+      visited[u] = true;
+
+      for (int &v : adj[u]) {
+        if (!visited[v]) {
+          parent[v] = u;
+          
+          if(bfs(adj, v, visited, parent)) return true;
+          
+        } else if (parent[u] != v) {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    bool isCycle(vector<vector<int>> &adj) {
+      // Code here
+      // using the dfs
+
+      int n = adj.size();
+
+      vi visited(n, false);
+      vi parent(n, -1);
+
+      for (int i = 0; i < n; i++) {
+        if (!visited[i]) {
+          if (bfs(adj, i, visited, parent))
+            return true;
+        }
+      }
+
+      return false;
+    }
+};
+
+// case for cycle
+// visited & parent ==> okay
+// visited but not parent ==> not okay ==> cycle
 ```
 </details>
 
