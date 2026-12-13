@@ -318,3 +318,88 @@ class Solution {
 ```
 </details>
 
+## 📂 Topological Sort (DAG)
+
+<details>
+<summary>📄 topo sort bfs (Kahn's Algorithm).cpp</summary>
+
+
+<h3 align="center"> ⚡ topo sort bfs (Kahn's Algorithm).cpp </h3>
+
+```cpp
+// https://www.geeksforgeeks.org/problems/topological-sort/1
+
+class Solution {
+  public:
+    using ll = long long;
+    using vi = vector<int>;
+    using vl = vector<ll>;
+    using vvi = vector<vi>;
+    using vvl = vector<vl>;
+    using pii = pair<int, int>;
+    using pll = pair<ll, ll>;
+
+    const int mod = 1e9 + 7;
+    const int INF = 1e9;
+
+    void bfsTopoSort(vvi &adj, vi &visited, vi &inDegree, vi &result) {
+
+      queue<int> que;
+      // put all value in inDegree with zero in the queue
+      for (int i = 0; i < inDegree.size(); i++) {
+        if (inDegree[i] == 0) {
+          visited[i] = true;
+          que.push(i);
+        }
+      }
+
+      while (!que.empty()) {
+        int u = que.front();
+        que.pop();
+
+        result.push_back(u);
+
+        for (int &v : adj[u]) {
+          inDegree[v]--;
+          if (!visited[v]) {
+            if (inDegree[v] == 0) {
+              visited[v] = true;
+              que.push(v);
+            }
+          }
+        }
+      }
+    }
+
+    vector<int> topoSort(vector<vector<int>> &adj) {
+      // code here
+
+      int n = adj.size();
+
+      vi visited(n, false);
+      vi result;
+
+      vi inDegree(n);
+
+      // polpulating the inDegree vector
+      for (int u = 0; u < n; u++) {
+        for (int &v : adj[u]) {
+          inDegree[v]++;
+        }
+      }
+
+      //   for (int i = 0; i < n; i++) {
+      //     if (!visited[i]) {
+      //       bfsTopoSort(adj, i, visited, inDegree, result);
+      //     }
+      //   }
+
+      // kahn's algorithm should run only once
+      bfsTopoSort(adj, visited, inDegree, result);
+
+      return result;
+    }
+};
+```
+</details>
+
