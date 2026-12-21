@@ -1,5 +1,76 @@
 // https://www.geeksforgeeks.org/problems/topological-sort/1
 
+/////////////////////////////////////////////////////////////////////////
+///////////////////////// without using visited /////////////////////////
+/////////////////////////////////////////////////////////////////////////
+class Solution {
+  public:
+    using ll = long long;
+    using vi = vector<int>;
+    using vl = vector<ll>;
+    using vvi = vector<vi>;
+    using vvl = vector<vl>;
+    using pii = pair<int, int>;
+    using pll = pair<ll, ll>;
+
+    const int mod = 1e9 + 7;
+    const int INF = 1e9;
+
+    void bfsTopoSort(vvi &adj, vi &inDegree, vi &result) {
+
+      queue<int> que;
+      // put all value in inDegree with zero in the queue
+      for (int i = 0; i < inDegree.size(); i++) {
+        if (inDegree[i] == 0) {
+          que.push(i);
+        }
+      }
+
+      while (!que.empty()) {
+        int u = que.front();
+        que.pop();
+
+        result.push_back(u);
+
+        for (int &v : adj[u]) {
+          inDegree[v]--;
+          
+            if (inDegree[v] == 0) {
+              que.push(v);
+            }
+          
+        }
+      }
+    }
+
+    vector<int> topoSort(vector<vector<int>> &adj) {
+      // code here
+
+      int n = adj.size();
+
+      vi result;
+
+      vi inDegree(n);
+
+      // polpulating the inDegree vector
+      for (int u = 0; u < n; u++) {
+        for (int &v : adj[u]) {
+          inDegree[v]++;
+        }
+      }
+
+      // kahn's algorithm should run only once
+      bfsTopoSort(adj, inDegree, result);
+
+      return result;
+    }
+};
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//////// using visited [but is it of no use in kahn's algorithm] ////////
+/////////////////////////////////////////////////////////////////////////
 class Solution {
   public:
     using ll = long long;

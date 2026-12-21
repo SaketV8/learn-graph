@@ -412,6 +412,77 @@ class Solution {
 ```cpp
 // https://www.geeksforgeeks.org/problems/topological-sort/1
 
+/////////////////////////////////////////////////////////////////////////
+///////////////////////// without using visited /////////////////////////
+/////////////////////////////////////////////////////////////////////////
+class Solution {
+  public:
+    using ll = long long;
+    using vi = vector<int>;
+    using vl = vector<ll>;
+    using vvi = vector<vi>;
+    using vvl = vector<vl>;
+    using pii = pair<int, int>;
+    using pll = pair<ll, ll>;
+
+    const int mod = 1e9 + 7;
+    const int INF = 1e9;
+
+    void bfsTopoSort(vvi &adj, vi &inDegree, vi &result) {
+
+      queue<int> que;
+      // put all value in inDegree with zero in the queue
+      for (int i = 0; i < inDegree.size(); i++) {
+        if (inDegree[i] == 0) {
+          que.push(i);
+        }
+      }
+
+      while (!que.empty()) {
+        int u = que.front();
+        que.pop();
+
+        result.push_back(u);
+
+        for (int &v : adj[u]) {
+          inDegree[v]--;
+          
+            if (inDegree[v] == 0) {
+              que.push(v);
+            }
+          
+        }
+      }
+    }
+
+    vector<int> topoSort(vector<vector<int>> &adj) {
+      // code here
+
+      int n = adj.size();
+
+      vi result;
+
+      vi inDegree(n);
+
+      // polpulating the inDegree vector
+      for (int u = 0; u < n; u++) {
+        for (int &v : adj[u]) {
+          inDegree[v]++;
+        }
+      }
+
+      // kahn's algorithm should run only once
+      bfsTopoSort(adj, inDegree, result);
+
+      return result;
+    }
+};
+
+
+
+/////////////////////////////////////////////////////////////////////////
+//////// using visited [but is it of no use in kahn's algorithm] ////////
+/////////////////////////////////////////////////////////////////////////
 class Solution {
   public:
     using ll = long long;
@@ -481,6 +552,82 @@ class Solution {
       bfsTopoSort(adj, visited, inDegree, result);
 
       return result;
+    }
+};
+```
+</details>
+
+<details>
+<summary>📄 topo sort dfs (stack based).cpp</summary>
+
+
+<h3 align="center"> ⚡ topo sort dfs (stack based).cpp </h3>
+
+```cpp
+// https://www.geeksforgeeks.org/problems/topological-sort/1
+
+class Solution {
+  public:
+    using ll = long long;
+    using vi = vector<int>;
+    using vl = vector<ll>;
+    using vvi = vector<vi>;
+    using vvl = vector<vl>;
+    using pii = pair<int, int>;
+    using pll = pair<ll, ll>;
+
+    const int mod = 1e9 + 7;
+    const int INF = 1e9;
+
+    void dfsTopoSort(vvi &adj, int u, vi &visited, stack<int> &st) {
+
+      visited[u] = true;
+
+      for (int &v : adj[u]) {
+        if (!visited[v]) {
+          dfsTopoSort(adj, v, visited, st);
+        }
+      }
+
+      st.push(u);
+      return;
+    }
+
+    vector<int> topoSort(vector<vector<int>> &adj) {
+      // code here
+
+      // main Idea is that Topological sort is
+      // u comes before v
+      // u is source || v is the desitnation  or neighbour
+
+      // and this topolpgical is only possible for direct graph
+      // and which are not cyclic
+
+      // therefore only for the DAG
+
+      // just do the dfs and put the u and v into stack and then
+      // print it out
+
+      int n = adj.size();
+
+      vi visited(n, false);
+
+      stack<int> st;
+
+      for (int i = 0; i < n; i++) {
+        if (!visited[i]) {
+          dfsTopoSort(adj, i, visited, st);
+        }
+      }
+
+      // pop from the stack
+      vi res;
+      while (!st.empty()) {
+        res.push_back(st.top());
+        st.pop();
+      }
+
+      return res;
     }
 };
 ```
