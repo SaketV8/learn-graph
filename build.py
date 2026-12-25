@@ -51,7 +51,7 @@ def generate_readme():
                 md.write("\n```\n")
                 md.write("</details>\n\n")
 
-        print("README.md generated successfully! ^_^")
+        print("EVERYTHING_ALL_AT_ONCE.md generated successfully! ^_^")
 
 
 if __name__ == "__main__":
