@@ -1,83 +1,109 @@
 # 🌸 Recursion Practice
 
-## 📂 problems-02
+## 📂 01 - DFS and BFS on Graphs
 
 <details>
-<summary>📄 is graph bipartite (dfs).cpp</summary>
+<summary>📄 bfs-of-graph.cpp</summary>
 
 
-<h3 align="center"> ⚡ is graph bipartite (dfs).cpp </h3>
+<h3 align="center"> ⚡ bfs-of-graph.cpp </h3>
 
 ```cpp
-// https://leetcode.com/problems/is-graph-bipartite/
+// https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1
 
 class Solution {
-public:
-    using ll = long long;
+  public:
+  
     using vi = vector<int>;
-    using vl = vector<ll>;
     using vvi = vector<vi>;
-    using vvl = vector<vl>;
-    using pii = pair<int, int>;
-    using pll = pair<ll, ll>;
-
-    const int mod = 1e9 + 7;
-    const int INF = 1e9;
-
-    bool checkBipertate(vvi& adj, int u, vi& color, int currColor) {
-        color[u] = currColor;
-
-        // trick to get the next color
-        // currColor - 1 = nextColor
-        // ex- 
-        // 1 - 1 = 0;
-        // 1 - 0 = 1;
-
-        int nextColor = 1 - currColor;
-
-        // get all adjacent node of u
-        for(int &v: adj[u]) {
-            // check for adjcent color not same
-            if(color[v] == currColor) {
-                return false;
-            }
-
-            // if not visited
-            if(color[v] == -1) {
-                if(!checkBipertate(adj, v, color, nextColor)) {
-                    return false;
+    using vb = vector<bool>;
+    
+    
+    // implemented using queue
+    void bfsOfGraph(vvi &adj, int u, vb &visited, vi &result) {
+        queue<int> que;
+        
+        que.push(u); // put in queue and mark it visited
+        visited[u] = true;
+        result.push_back(u);
+        
+        // now, bfs code
+        while(!que.empty()) {
+            int u = que.front();
+            que.pop();
+            
+            for(auto &v: adj[u]) {
+                if(!visited[v]) {
+                    que.push(v); // put in queue and mark it visited
+                    visited[v] = true;
+                    result.push_back(v);
                 }
             }
         }
-
-        return true;
-
+        
     }
-    bool isBipartite(vector<vector<int>>& graph) {
-        int n = graph.size();
-        vi color(n, -1);
-
-        // color ref
-        // red = 1
-        // green = 0
-
-        for(int i = 0; i < n; i++) {
-            // if not visited
-            if(color[i] == -1) {
-                // 1 = red color to get start
-                if(!checkBipertate(graph, i, color, 1)) {
-                    return false;
-                }
-            }
-        }
-
-        return true;
+        
+    vector<int> bfs(vector<vector<int>> &adj) {
+        int n = adj.size();
+        
+        vi result;
+        vb visited(n, false);
+        
+        bfsOfGraph(adj, 0, visited, result);
+        return result;
+        
     }
 };
 ```
 </details>
 
-## 📂 Cycle Detection in Graph
+<details>
+<summary>📄 dfs-of-graph.cpp</summary>
+
+
+<h3 align="center"> ⚡ dfs-of-graph.cpp </h3>
+
+```cpp
+// https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1
+
+class Solution {
+  public:
+  
+    using vi = vector<int>;
+    using vvi = vector<vi>;
+    using vb = vector<bool>;
+    
+    void dfsOfGraph(vvi& adj, int u, vb &visited, vi &result) {
+        if(visited[u]) {
+            return;
+        }
+        
+        visited[u] = true;
+        
+        result.push_back(u);
+        
+        for(int &v: adj[u]) {
+            if(!visited[v]) {
+                dfsOfGraph(adj, v, visited, result);
+            }
+        }
+    }
+    
+    vector<int> dfs(vector<vector<int>>& adj) {
+        int n = adj.size();
+        
+        vi result;
+        vb visited(n, false);
+        
+        dfsOfGraph(adj, 0, visited, result);
+        
+        return result;
+    }
+};
+```
+</details>
+
+## 📂 02 - Cycle Detection in Graph
 
 <details>
 <summary>📄 directed graph cycle bfs (Kahn's Algorithm).cpp</summary>
@@ -375,110 +401,7 @@ class Solution {
 ```
 </details>
 
-## 📂 DFS and BFS on Graphs
-
-<details>
-<summary>📄 bfs-of-graph.cpp</summary>
-
-
-<h3 align="center"> ⚡ bfs-of-graph.cpp </h3>
-
-```cpp
-// https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1
-
-class Solution {
-  public:
-  
-    using vi = vector<int>;
-    using vvi = vector<vi>;
-    using vb = vector<bool>;
-    
-    
-    // implemented using queue
-    void bfsOfGraph(vvi &adj, int u, vb &visited, vi &result) {
-        queue<int> que;
-        
-        que.push(u); // put in queue and mark it visited
-        visited[u] = true;
-        result.push_back(u);
-        
-        // now, bfs code
-        while(!que.empty()) {
-            int u = que.front();
-            que.pop();
-            
-            for(auto &v: adj[u]) {
-                if(!visited[v]) {
-                    que.push(v); // put in queue and mark it visited
-                    visited[v] = true;
-                    result.push_back(v);
-                }
-            }
-        }
-        
-    }
-        
-    vector<int> bfs(vector<vector<int>> &adj) {
-        int n = adj.size();
-        
-        vi result;
-        vb visited(n, false);
-        
-        bfsOfGraph(adj, 0, visited, result);
-        return result;
-        
-    }
-};
-```
-</details>
-
-<details>
-<summary>📄 dfs-of-graph.cpp</summary>
-
-
-<h3 align="center"> ⚡ dfs-of-graph.cpp </h3>
-
-```cpp
-// https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1
-
-class Solution {
-  public:
-  
-    using vi = vector<int>;
-    using vvi = vector<vi>;
-    using vb = vector<bool>;
-    
-    void dfsOfGraph(vvi& adj, int u, vb &visited, vi &result) {
-        if(visited[u]) {
-            return;
-        }
-        
-        visited[u] = true;
-        
-        result.push_back(u);
-        
-        for(int &v: adj[u]) {
-            if(!visited[v]) {
-                dfsOfGraph(adj, v, visited, result);
-            }
-        }
-    }
-    
-    vector<int> dfs(vector<vector<int>>& adj) {
-        int n = adj.size();
-        
-        vi result;
-        vb visited(n, false);
-        
-        dfsOfGraph(adj, 0, visited, result);
-        
-        return result;
-    }
-};
-```
-</details>
-
-## 📂 Topological Sort (DAG)
+## 📂 03 - Topological Sort (DAG)
 
 <details>
 <summary>📄 topo sort bfs (Kahn's Algorithm).cpp</summary>
@@ -710,7 +633,7 @@ class Solution {
 ```
 </details>
 
-## 📂 problems
+## 📂 04 - problems-v0
 
 <details>
 <summary>📄 course schedule (bfs).cpp</summary>
@@ -1034,6 +957,83 @@ public:
         }
 
         return count;
+    }
+};
+```
+</details>
+
+## 📂 05 - problems-v1
+
+<details>
+<summary>📄 is graph bipartite (dfs).cpp</summary>
+
+
+<h3 align="center"> ⚡ is graph bipartite (dfs).cpp </h3>
+
+```cpp
+// https://leetcode.com/problems/is-graph-bipartite/
+
+class Solution {
+public:
+    using ll = long long;
+    using vi = vector<int>;
+    using vl = vector<ll>;
+    using vvi = vector<vi>;
+    using vvl = vector<vl>;
+    using pii = pair<int, int>;
+    using pll = pair<ll, ll>;
+
+    const int mod = 1e9 + 7;
+    const int INF = 1e9;
+
+    bool checkBipertate(vvi& adj, int u, vi& color, int currColor) {
+        color[u] = currColor;
+
+        // trick to get the next color
+        // currColor - 1 = nextColor
+        // ex- 
+        // 1 - 1 = 0;
+        // 1 - 0 = 1;
+
+        int nextColor = 1 - currColor;
+
+        // get all adjacent node of u
+        for(int &v: adj[u]) {
+            // check for adjcent color not same
+            if(color[v] == currColor) {
+                return false;
+            }
+
+            // if not visited
+            if(color[v] == -1) {
+                if(!checkBipertate(adj, v, color, nextColor)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+
+    }
+    bool isBipartite(vector<vector<int>>& graph) {
+        int n = graph.size();
+        vi color(n, -1);
+
+        // color ref
+        // red = 1
+        // green = 0
+
+        for(int i = 0; i < n; i++) {
+            // if not visited
+            if(color[i] == -1) {
+                // 1 = red color to get start
+                if(!checkBipertate(graph, i, color, 1)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 };
 ```
