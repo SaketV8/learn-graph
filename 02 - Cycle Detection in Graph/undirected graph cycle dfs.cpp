@@ -13,6 +13,19 @@ class Solution {
 
     const int mod = 1e9 + 7;
     const int INF = 1e9;
+    // Algorithm:
+    
+    // 1. Start DFS from an unvisited node.
+    // 2. Mark the current node as visited.
+    // 3. Visit all its neighbours one by one.
+    // 4. If a neighbour is not visited:
+    //  - Make the current node its parent.
+    //  - Recursively call DFS on that neighbour.
+    // 5. If a neighbour is already visited:
+    //  - Check whether that neighbour is the current node's parent.
+    //  - If it is the parent, ignore it.
+    //  - Otherwise, a cycle exists.
+    // 6. Repeat DFS from every unvisited node because the graph might be disconnected.
     
     // faith bfs(...) ==> for given v it visit the node from u and mark it visted
     // and check for cycle in the exploration
@@ -29,10 +42,14 @@ class Solution {
 
       for (int &v : adj[u]) {
         if (!visited[v]) {
+
+          // parent[child] = parent
           parent[v] = u;
           
           if(bfs(adj, v, visited, parent)) return true;
-          
+        
+        // checking if the child of current node is parent of 
+        // current node or not
         } else if (parent[u] != v) {
           return true;
         }
